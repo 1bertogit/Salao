@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Salão do Encontro — um mundo que transforma vidas</title>
+  <meta name="description" content="Role a página e sobrevoe o mundo do Salão do Encontro: educação, artesanato e equoterapia transformando vidas em Betim há mais de 50 anos." />
+  <style>
+    /* Tema casado com o fundo das cenas geradas (amarelo-manteiga da argila). */
+    :root, .sw-root {
+      --sw-bg: #F7E2A5;
+      --sw-ink: #3B2E1E;
+      --sw-ink-soft: #7A6A4F;
+      --sw-accent: #2E7D4F;
+    }
+
+    /* ── Placa do Salão do Encontro ──────────────────────────────────
+       Transforma a marca do engine numa plaquinha de madeira entalhada,
+       pendurada como a placa da entrada do campus. Fica fixa em todas as
+       cenas. (O texto é HTML/CSS — nítido e legível — e não a arte gerada,
+       que é propositalmente sem letras.) */
+    .sw-brand{
+      position:relative;
+      gap:12px;
+      padding:11px 20px 12px;
+      border-radius:12px;
+      background:
+        linear-gradient(180deg,#A9703F 0%,#8B5E3C 48%,#6E4A2E 100%);
+      border:2px solid #5A3B23;
+      box-shadow:
+        inset 0 2px 0 rgba(255,225,180,.35),
+        inset 0 -3px 6px rgba(0,0,0,.35),
+        0 10px 22px rgba(58,40,24,.38);
+      color:#FFF3DC !important;
+      isolation:isolate;
+    }
+    /* veios da madeira */
+    .sw-brand::before{
+      content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+      background:
+        repeating-linear-gradient(92deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),
+        repeating-linear-gradient(88deg,rgba(255,240,210,.05) 0 1px,transparent 1px 14px);
+      mix-blend-mode:overlay;z-index:-1;
+    }
+    /* dois "parafusos" nas pontas */
+    .sw-brand::after{
+      content:"";position:absolute;top:8px;left:9px;width:6px;height:6px;border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#F6E4C2,#7A5227);
+      box-shadow:
+        0 1px 1px rgba(0,0,0,.4),
+        calc(100% - 0px) 0 0 -0px #7A5227,
+        var(--dot-r,0) 0 0 0 transparent;
+    }
+    /* emblema em forma de folha no lugar do "mark" */
+    .sw-brand__mark{
+      width:22px;height:26px;border-radius:2px 14px 2px 14px !important;
+      background:linear-gradient(150deg,#8FD69B,#2E7D4F) !important;
+      box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.35) !important;
+      transform:rotate(-8deg);
+    }
+    .sw-brand__name{
+      font-weight:800 !important;
+      letter-spacing:.2px;
+      color:#FFF3DC !important;
+      text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,235,205,.15);
+    }
+    .sw-brand:hover{ transform:translateY(1px); transition:transform .2s ease; }
+    @media (max-width:520px){
+      .sw-brand{padding:8px 13px 9px;gap:8px;}
+      .sw-brand__name{font-size:.98rem !important;}
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Salão do Encontro', href: '#top' },
+      cta: { label: 'Transforme vidas', href: 'https://salaodoencontro.org.br/como-ajudar' },
+      hint: 'role para sobrevoar',
+      diveScroll: 1.4,
+      crossfade: 0.08,
+      sections: [
+        {
+          id: 'campus', label: 'O Encontro',
+          still: 'assets/campus.webp',
+          clip: 'assets/vid/leg_0.mp4',
+          accent: '#2E7D4F',
+          scroll: 1.6, linger: 0.35,
+          eyebrow: 'Betim · desde 1971',
+          title: 'Um lugar onde vidas se encontram.',
+          body: 'Há mais de 50 anos, o sonho de Dona Noemi Gontijo acolhe crianças, famílias e artesãos em um campus verde em Betim.',
+          tags: ['+50 anos', 'Betim e região'],
+        },
+        {
+          id: 'educacao', label: 'Educação',
+          still: 'assets/educacao.webp',
+          clip: 'assets/vid/leg_1.mp4',
+          accent: '#C97B4A',
+          eyebrow: 'Educação que acolhe',
+          title: 'Tudo começa na infância.',
+          body: 'Educação infantil e complementar de qualidade para crianças de 0 a 14 anos — do brincar ao aprender.',
+          tags: ['0 a 14 anos', 'Educação integral'],
+        },
+        {
+          id: 'atelies', label: 'Artesanato',
+          still: 'assets/atelies.webp',
+          clip: 'assets/vid/leg_2.mp4',
+          accent: '#8B5E3C',
+          eyebrow: 'Arte e renda',
+          title: 'Mãos que tecem futuro.',
+          body: 'Nos ateliês, teares e cerâmica viram ofício, arte e geração de renda para artesãos da comunidade.',
+          tags: ['Teares', 'Cerâmica', 'Geração de renda'],
+        },
+        {
+          id: 'equoterapia', label: 'Equoterapia',
+          still: 'assets/equoterapia.webp',
+          clip: 'assets/vid/leg_3.mp4',
+          accent: '#4C8A5C',
+          scroll: 1.7, linger: 0.45,
+          eyebrow: 'Cuidado que transforma',
+          title: 'O passo que devolve confiança.',
+          body: 'Na equoterapia, cavalo, terapeuta e criança se encontram — e cada volta no picadeiro devolve autonomia e alegria.',
+          tags: ['Inclusão', 'Terapia assistida'],
+          cta: {
+            primary: { label: 'Transforme vidas — doe', href: 'https://salaodoencontro.org.br/como-ajudar' },
+            secondary: { label: 'Conheça o Salão', href: 'https://salaodoencontro.org.br/sobre-nos' },
+          },
+        },
+      ],
+      // Arquitetura A (voo contínuo): as pernas já se emendam frame a frame — sem conectores.
+      connectors: [],
+    });
+  </script>
+</body>
+</html>
