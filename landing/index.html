@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Salão do Encontro — um mundo que transforma vidas</title>
   <meta name="description" content="Role a página e sobrevoe o mundo do Salão do Encontro: educação, artesanato e equoterapia transformando vidas em Betim há mais de 50 anos." />
+
+  <!-- Social / Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Salão do Encontro — um mundo que transforma vidas" />
+  <meta property="og:description" content="Role e sobrevoe, sem cortes, o mundo em miniatura do Salão do Encontro: campus, educação infantil, ateliês e equoterapia." />
+  <meta property="og:image" content="https://v3b.fal.media/files/b/0aa302ca/r18QGMJ-aQ7i8ledxv_ke.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon: folhinha da placa -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M26 4C14 6 7 13 6 24c0 2 1 4 3 4 11-1 18-8 20-20 0-2-1-4-3-4z' fill='%232E7D4F'/%3E%3Cpath d='M9 26C13 17 19 11 25 7' stroke='%238FD69B' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Tipografia editorial: Fraunces self-hosted (sem dependência de CDN) -->
+  <link rel="stylesheet" href="assets/fonts/fraunces.css" />
+
   <style>
     /* Tema casado com o fundo das cenas geradas (amarelo-manteiga da argila). */
     :root, .sw-root {
@@ -69,11 +83,62 @@
       .sw-brand{padding:8px 13px 9px;gap:8px;}
       .sw-brand__name{font-size:.98rem !important;}
     }
+
+    /* ── Camada cinematográfica ──────────────────────────────────────
+       Vinheta tilt-shift + grão de filme sobre o palco de vídeo.
+       Puramente visual (pointer-events:none), custo de render ~zero. */
+    .sw-root{ --sw-font-display:"Fraunces","Iowan Old Style",Georgia,serif; }
+
+    .cine-vignette{
+      position:fixed;inset:0;z-index:126;pointer-events:none;
+      background:
+        radial-gradient(118% 88% at 50% 46%, transparent 58%, rgba(59,42,20,.16) 86%, rgba(43,29,12,.30) 100%),
+        linear-gradient(180deg, rgba(255,244,214,.10) 0%, transparent 12% 88%, rgba(59,42,20,.10) 100%);
+      mix-blend-mode:multiply;
+    }
+    .cine-grain{
+      position:fixed;inset:-40px;z-index:127;pointer-events:none;opacity:.045;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation:grain-shift 1.1s steps(3) infinite;
+    }
+    @keyframes grain-shift{
+      0%{transform:translate(0,0)} 33%{transform:translate(-14px,9px)}
+      66%{transform:translate(11px,-13px)} 100%{transform:translate(0,0)}
+    }
+
+    /* Entrada suave: o mundo "acende" a partir do fundo de argila */
+    @keyframes world-in{ from{opacity:0} to{opacity:1} }
+    .sw-root{ animation:world-in 1.1s ease-out both; }
+
+    /* Título de display: serifada editorial com peso e leve itálico no fim */
+    .sw-copy__title{
+      font-weight:700 !important;
+      letter-spacing:-.015em !important;
+      font-variation-settings:"opsz" 72;
+    }
+    .sw-copy__eyebrow{ letter-spacing:.22em !important; }
+
+    /* Pills e botões: toque de artesanato (borda costurada) */
+    .sw-copy__tags li{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); }
+    .sw-btn--primary{ box-shadow:0 8px 22px rgba(59,46,30,.30); }
+
+    ::selection{ background:#2E7D4F; color:#FFF3DC; }
+
+    @media (prefers-reduced-motion:reduce){
+      .cine-grain{ animation:none; }
+      .sw-root{ animation:none; }
+    }
+    /* Em telas touch o grão animado disputa GPU com o scrub — estático basta */
+    @media (hover:none) and (pointer:coarse){
+      .cine-grain{ animation:none; opacity:.035; }
+    }
   </style>
 </head>
 <body>
   <div id="top"></div>
   <div id="world"></div>
+  <div class="cine-vignette" aria-hidden="true"></div>
+  <div class="cine-grain" aria-hidden="true"></div>
 
   <script src="scrub-engine.js"></script>
   <script>
@@ -88,6 +153,7 @@
           id: 'campus', label: 'O Encontro',
           still: 'assets/campus.webp',
           clip: 'assets/vid/leg_0.mp4',
+          clipMobile: 'assets/vid/leg_0-m.mp4',
           accent: '#2E7D4F',
           scroll: 1.6, linger: 0.35,
           eyebrow: 'Betim · desde 1971',
@@ -99,6 +165,7 @@
           id: 'educacao', label: 'Educação',
           still: 'assets/educacao.webp',
           clip: 'assets/vid/leg_1.mp4',
+          clipMobile: 'assets/vid/leg_1-m.mp4',
           accent: '#C97B4A',
           eyebrow: 'Educação que acolhe',
           title: 'Tudo começa na infância.',
@@ -109,6 +176,7 @@
           id: 'atelies', label: 'Artesanato',
           still: 'assets/atelies.webp',
           clip: 'assets/vid/leg_2.mp4',
+          clipMobile: 'assets/vid/leg_2-m.mp4',
           accent: '#8B5E3C',
           eyebrow: 'Arte e renda',
           title: 'Mãos que tecem futuro.',
@@ -119,6 +187,7 @@
           id: 'equoterapia', label: 'Equoterapia',
           still: 'assets/equoterapia.webp',
           clip: 'assets/vid/leg_3.mp4',
+          clipMobile: 'assets/vid/leg_3-m.mp4',
           accent: '#4C8A5C',
           scroll: 1.7, linger: 0.45,
           eyebrow: 'Cuidado que transforma',
